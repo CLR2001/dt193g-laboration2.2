@@ -43,15 +43,17 @@ export async function getGameById(
 export async function updateGameById(
   app: FastifyInstance,
   id: string,
-  updates: Record<string, unknown>,
+  updates: Partial<Omit<Game, "_id">>,
 ): Promise<Game | null> {
   const db = getDb(app);
 
   if (!ObjectId.isValid(id)) return null;
 
-  const document = db
+  return db
     .collection<Game>(COLLECTION_NAME)
-    .findOne({ _id: new ObjectId(id) });
-
-  const updateParameters;
+    .findOneAndUpdate(
+      { _id: new ObjectId(id) },
+      { $set: updates },
+      { returnDocument: "after" },
+    );
 }
