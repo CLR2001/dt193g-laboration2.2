@@ -1,7 +1,7 @@
 import pc from "picocolors";
 import { buildApp } from "./app.js";
 
-const app = buildApp();
+const app = await buildApp();
 const port = Number(process.env.PORT ?? 5000);
 const isDev = process.env.NODE_ENV === "development";
 
