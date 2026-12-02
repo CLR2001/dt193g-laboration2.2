@@ -1,10 +1,12 @@
 import { FastifyInstance } from "fastify";
 import {
+  createGameController,
+  deleteGameByIdController,
   getGameByIdController,
   getGamesController,
   updateGameByIdController,
 } from "../controllers/games.controller.js";
-import { updateGameSchema } from "./games.opts.js";
+import { createGameSchema, updateGameSchema } from "./games.opts.js";
 
 export async function gamesRoutes(app: FastifyInstance) {
   app.get("/", getGamesController);
@@ -12,4 +14,8 @@ export async function gamesRoutes(app: FastifyInstance) {
   app.get("/:id", getGameByIdController);
 
   app.put("/:id", { schema: updateGameSchema }, updateGameByIdController);
+
+  app.post("/", { schema: createGameSchema }, createGameController);
+
+  app.delete("/:id", deleteGameByIdController);
 }

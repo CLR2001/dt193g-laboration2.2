@@ -9,4 +9,12 @@ export interface Game {
   available_xbox: boolean;
   available_ps: boolean;
   available_nintendo: boolean;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
+
+export type UpdateGameInput = Partial<
+  Omit<Game, "_id" | "createdAt" | "updatedAt">
+>;
+
+export type CreateGameInput = Omit<Game, "_id" | "createdAt" | "updatedAt">;
