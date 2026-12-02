@@ -2,7 +2,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "start": "node --env-file=.env dist/server.js",
+    "start": "node dist/server.js",
     "dev": "cross-env NODE_ENV=development node --watch --env-file=.env --import tsx src/server.ts"
   },
   "dependencies": {
