@@ -16,6 +16,14 @@ export const buildApp = async (): Promise<FastifyInstance> => {
     return "pong\n";
   });
 
+  app.route({
+    method: ["GET", "HEAD"],
+    url: "/health",
+    handler: async () => {
+      return { status: "ok" };
+    },
+  });
+
   await app.register(connectDB);
   await app.register(gamesRoutes, { prefix: "/games" });
 
