@@ -12,8 +12,15 @@ export const buildApp = async (): Promise<FastifyInstance> => {
     origin: true,
   });
 
-  app.get("/ping", async (request, reply) => {
-    return "pong\n";
+  app.route({
+    method: ["GET", "HEAD"],
+    url: "/",
+    handler: async () => {
+      return {
+        ok: true,
+        message: "API is running",
+      };
+    },
   });
 
   app.route({
@@ -22,6 +29,10 @@ export const buildApp = async (): Promise<FastifyInstance> => {
     handler: async () => {
       return { status: "ok" };
     },
+  });
+
+  app.get("/ping", async (request, reply) => {
+    return "pong\n";
   });
 
   await app.register(connectDB);

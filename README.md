@@ -6,7 +6,7 @@ API:et hanterar spelposter med typade gränssnitt, JSON-schemavalidering, unikhe
 
 ## ⬀ Länk till API
 
-API:et finns tillgängligt på följande URL: [Ange din API-URL här]()
+API:et finns tillgängligt på följande URL: [[Ange din API-URL här](https://dt193g-laboration2.clr-server.com)](https://dt193g-laboration2.clr-server.com)
 
 ## ✦ Databas och Scheman
 
