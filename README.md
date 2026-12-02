@@ -14,45 +14,28 @@ Detta API använder NoSQL-databassystemet MongoDB med ett unikt index på `title
 
 ### 1. Game:
 
-| Attribut | Data |
-
-| :--- | :--- |
-
-| `_id` | `ObjectId` (genereras automatiskt av MongoDB) |
-
-| `title` | `string` (obligatorisk, unik) |
-
-| `developer` | `string` (obligatorisk) |
-
-| `release_year` | `number` (obligatorisk) |
-
-| `available_pc` | `boolean` (obligatorisk) |
-
-| `available_xbox` | `boolean` (obligatorisk) |
-
-| `available_ps` | `boolean` (obligatorisk) |
-
-| `available_nintendo` | `boolean` (obligatorisk) |
-
-| `createdAt` | `Date` (sätts på servern vid skapande) |
-
-| `updatedAt` | `Date` (uppdateras på servern vid ändring) |
+| Attribut             | Data                                          |
+| :------------------- | :-------------------------------------------- |
+| `_id`                | `ObjectId` (genereras automatiskt av MongoDB) |
+| `title`              | `string` (obligatorisk, unik)                 |
+| `developer`          | `string` (obligatorisk)                       |
+| `release_year`       | `number` (obligatorisk)                       |
+| `available_pc`       | `boolean` (obligatorisk)                      |
+| `available_xbox`     | `boolean` (obligatorisk)                      |
+| `available_ps`       | `boolean` (obligatorisk)                      |
+| `available_nintendo` | `boolean` (obligatorisk)                      |
+| `createdAt`          | `Date` (sätts på servern vid skapande)        |
+| `updatedAt`          | `Date` (uppdateras på servern vid ändring)    |
 
 ## ⚙ Användning
 
-| Metod | Ändpunkt | Beskrivning |
-
-| :--- | :--- | :--- |
-
-| GET | `/games` | Hämtar alla spel. |
-
-| GET | `/games/:id` | Hämtar ett specifikt spel med angivet ID. |
-
-| POST | `/games` | Lagrar ett nytt spel i databasen. Ett objekt med speldata måste skickas med i anropet. |
-
-| PUT | `/games/:id` | Uppdaterar ett existerande spel i databasen. Uppdateringsdata skickas med i anropet. |
-
-| DELETE | `/games/:id` | Raderar ett spel med angivet ID. |
+| Metod  | Ändpunkt     | Beskrivning                                                                            |
+| :----- | :----------- | :------------------------------------------------------------------------------------- |
+| GET    | `/games`     | Hämtar alla spel.                                                                      |
+| GET    | `/games/:id` | Hämtar ett specifikt spel med angivet ID.                                              |
+| POST   | `/games`     | Lagrar ett nytt spel i databasen. Ett objekt med speldata måste skickas med i anropet. |
+| PUT    | `/games/:id` | Uppdaterar ett existerande spel i databasen. Uppdateringsdata skickas med i anropet.   |
+| DELETE | `/games/:id` | Raderar ett spel med angivet ID.                                                       |
 
 Följande exempel-objekt returneras vid lyckat GET-anrop i JSON-format.
 
@@ -77,9 +60,3 @@ Följande exempel-objekt returneras vid lyckat GET-anrop i JSON-format.
   ]
 }
 ```
-
-## ⬢ Utvecklare
-
-**Ludvig Rosenqvist** — _Student_
-
-🔗 [GitHub](https://github.com/CLR2001)
