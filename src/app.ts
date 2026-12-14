@@ -10,6 +10,7 @@ export const buildApp = async (): Promise<FastifyInstance> => {
 
   await app.register(cors, {
     origin: true,
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   });
 
   app.route({
